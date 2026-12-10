@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4e8df">
+<title>苏饼 · Owl's Atelier</title>
+<script>
+  (function () {
+    try {
+      var pref = localStorage.getItem("owl-theme");
+      var dark = pref === "dark" || (pref !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+      var r = document.documentElement;
+      if (dark) r.classList.add("night");
+      r.style.colorScheme = dark ? "dark" : "light";
+      if (dark) { var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", "#6f5b56"); }
+    } catch (e) {}
+  })();
+</script>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap nav">
+    <a class="brand" href="#">苏饼 · <i>ATELIER</i><small>ILLUSTRATION PORTFOLIO</small></a>
+    <nav class="navlinks">
+      <a href="#about">关于</a>
+      <a href="#works">作品集</a>
+      <a href="#ending">小小结尾</a>
+      <button class="theme" id="theme-toggle" aria-label="主题：跟随系统"><span class="ic">◐</span><span class="lb">跟随</span></button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <div class="eyebrow">A LITTLE WORLD OF ILLUSTRATION</div>
+        <h1><span>Welcome to</span>my atelier.</h1>
+        <div class="cn-title">苏饼·个人插画作品集</div>
+        <p>在柔软的色彩与奇妙的想象之间，收集角色、故事和那些值得被珍藏的瞬间。欢迎来到我的小小创作空间。</p>
+      </div>
+      <div class="hero-art">
+        <img id="character" class="hero-character" src="assets/images/home/character.webp" alt="角色立绘" decoding="async" fetchpriority="high" width="655" height="1400">
+        <div class="bubble one">今天也要画出可爱的东西 ♡</div>
+        <div class="bubble two">DRAWN WITH<br>WARMTH</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="section-kicker">02 / ABOUT THE ARTIST</div>
+        <h2>关于这位创作者</h2>
+        <div class="section-sub">A little introduction, a little warmth.</div>
+        <div class="ornament"><i class="line"></i><i class="heart">♡</i><i class="line"></i></div>
+      </div>
+      <article class="about-card reveal">
+        <img id="avatar" class="avatar" src="assets/images/profile/avatar.webp" alt="画师头像" loading="lazy" decoding="async" width="400" height="400">
+        <div class="eyebrow">HELLO, NICE TO MEET YOU</div>
+        <h3>你好，这里是苏饼。</h3>
+        <p>欢迎来到我的插画小屋。这里记录着我喜欢的角色、色彩与故事。比起追逐某一种固定风格，我更喜欢让每一张画都拥有自己的小小情绪——希望你能在这里遇见喜欢的作品。</p>
+        <div class="tags"><span>角色设计</span><span>原创插画</span><span>Q版绘制</span><span>头像设计</span><span>表情包</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="gallery-section" id="works">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="section-kicker">03 / SELECTED WORKS</div>
+        <h2 data-works-title>拾光小展</h2>
+        <div class="section-sub" data-works-sub>A little exhibition of colors, characters &amp; stories.</div>
+        <div class="ornament"><i class="line"></i><i class="heart">♡</i><i class="line"></i></div>
+      </div>
+
+      <div class="gallery-grid" id="gallery-grid"></div>
+
+      <div class="gallery-tools">
+        <button class="ghost-btn" id="focus-toggle" type="button">调整缩略构图</button>
+      </div>
+      <pre class="focus-out" id="focus-out" hidden></pre>
+
+      <div class="section-head sub-head reveal">
+        <div class="section-kicker">04 / LITTLE COLLECTION</div>
+        <h2>小小收藏</h2>
+        <div class="section-sub">A few small pieces I keep close.</div>
+        <div class="ornament"><i class="line"></i><i class="heart">♡</i><i class="line"></i></div>
+      </div>
+
+      <div class="collection" id="collection-grid"></div>
+    </div>
+  </section>
+
+  <section class="ending" id="ending">
+    <div class="wrap reveal">
+      <img id="ending-img" src="assets/images/ending/ending.webp" alt="结尾插图" loading="lazy" decoding="async" width="500" height="500">
+      <div class="eyebrow">THANK YOU FOR STOPPING BY</div>
+      <div class="ornament"><i class="line"></i><i class="heart">♡</i><i class="line"></i></div>
+      <h2>今天也要好好画画，<br>也要好好吃饭。(＾▽＾)</h2>
+      <p>愿每一次灵感降落，都刚好被温柔接住。</p>
+      <div class="sign">────  SEE YOU NEXT TIME  ────</div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">© 苏饼 · Owl's Atelier　♡　Made with warmth.</footer>
+
+<!-- 作品 / 收藏 放大查看器 -->
+<div class="viewer" id="viewer" hidden aria-hidden="true">
+  <div class="viewer-backdrop" data-close></div>
+  <div class="viewer-frame" id="viewer-frame">
+    <div class="viewer-stage" id="viewer-stage">
+      <div class="viewer-track" id="viewer-track"></div>
+    </div>
+    <div class="viewer-caption">
+      <span class="cap-title"></span>
+      <span class="cap-type"></span>
+      <span class="viewer-count" id="viewer-count"></span>
+    </div>
+    <div class="viewer-dots" id="viewer-dots"></div>
+    <button class="viewer-close" id="viewer-close" aria-label="关闭">✕</button>
+    <button class="viewer-arrow prev" id="viewer-prev" aria-label="上一张">‹</button>
+    <button class="viewer-arrow next" id="viewer-next" aria-label="下一张">›</button>
+  </div>
+</div>
+
+<script src="config/images.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
