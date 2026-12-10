@@ -1,0 +1,39 @@
+name: unpack
+on:
+  push:
+    paths:
+      - '**.zip'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip
+        run: |
+          set -e
+          mkdir -p /tmp/x
+          for z in *.zip; do
+            [ -e "$z" ] || continue
+            echo "unzip $z"
+            unzip -q -o "$z" -d /tmp/x
+          done
+          D=$(find /tmp/x -maxdepth 1 -mindepth 1 -type d | head -1)
+          ENTRIES=$(find /tmp/x -maxdepth 1 -mindepth 1 | wc -l)
+          if [ "$ENTRIES" -eq 1 ] && [ -n "$D" ]; then
+            echo "strip outer: $D"
+            cp -a "$D"/. .
+          else
+            cp -a /tmp/x/. .
+          fi
+          rm -f *.zip
+          ls -la
+      - name: Commit
+        run: |
+          git config user.name "unpack-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A
+          git commit -m "解压到根目录" || echo "nothing"
+          git push
