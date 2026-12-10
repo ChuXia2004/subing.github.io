@@ -19,7 +19,7 @@ window.OWL_ATELIER_IMAGES = {
     { src: "assets/images/gallery/work-02.webp", title: "玫瑰与鲜血", type: "角色插画" },
     { src: "assets/images/gallery/work-03.webp", title: "新春贺图", type: "贺图插画" },
     { src: "assets/images/gallery/work-04.webp", title: "新形象 · 头像", type: "头像插画" },
-    { src: "assets/images/gallery/work-05.webp", title: "小fo郎实验室", type: "角色插画" },
+    { src: "assets/images/gallery/work-05.webp", title: "小fa朵实验室", type: "角色插画" },
     { src: "assets/images/gallery/work-06.webp", title: "星夜女巫", type: "角色插画" },
     { src: "assets/images/gallery/work-07.webp", title: "双人 · 夜谈", type: "双人插画" },
     { src: "assets/images/gallery/work-08.webp", title: "夏日 · Bear Ice Cream", type: "角色插画" },
